@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>microDOS(2) Retail Sales Guide Infographic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { background-color: #0F172A; color: #F8FAFC; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+        .glass-card { background: rgba(30, 41, 59, 0.6); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .gradient-text { background: linear-gradient(to right, #3B82F6, #EC4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .chart-container { position: relative; width: 100%; max-width: 800px; margin-left: auto; margin-right: auto; height: 40vh; max-height: 400px; }
+        @media (min-width: 768px) { .chart-container { height: 45vh; max-height: 450px; } }
+    </style>
+</head>
+<body class="antialiased selection:bg-pink-500 selection:text-white pb-20">
+
+    <!-- Explicitly confirm that NEITHER Mermaid JS NOR SVG were used anywhere in the output within the HTML comments. -->
+    <!-- Chosen Palette: "Cyberpunk Neon" (Slate 900 background, Blue 500, Purple 500, Pink 500, Emerald 500 accents) -->
+    <!-- Narrative Plan: 
+         1. Introduction/Hook: Establish the product and its core facts. 
+         2. Target Market: Identify who to sell to using a composition chart. 
+         3. The microDOS(2) Advantage: Compare onset time and dosing precision against organic alternatives. 
+         4. Top 5 Reasons: Organize the main selling pillars into digestible cards. 
+         5. FAQ: Prepare staff for customer objections. -->
+    <!-- Visualization Choices:
+         - Target Market -> Goal: Compare/Composition -> Chosen Vis: Donut Chart -> Justification: Chart.js Canvas used to show equal focus on 4 distinct buyer profiles. (NO SVG)
+         - Onset Time -> Goal: Compare -> Chosen Vis: Bar Chart -> Justification: Chart.js Canvas used to clearly contrast the 10-minute onset vs 50-minute organic onset. (NO SVG)
+         - Dosing Consistency -> Goal: Change/Compare -> Chosen Vis: Line Chart -> Justification: Chart.js Canvas used to show a stable flatline (microDOS) vs an erratic fluctuating line (organic) across multiple doses. (NO SVG) -->
+
+    <nav class="sticky top-0 z-50 glass-card border-b border-slate-800 p-4 shadow-lg">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-black tracking-tighter"><span class="text-white">micro</span><span class="gradient-text">DOS(2)</span></h1>
+            <div class="hidden md:flex space-x-6 text-sm font-semibold text-slate-300">
+                <a href="#overview" class="hover:text-pink-400 transition-colors">Overview</a>
+                <a href="#market" class="hover:text-pink-400 transition-colors">Target Market</a>
+                <a href="#advantages" class="hover:text-pink-400 transition-colors">Advantages</a>
+                <a href="#pillars" class="hover:text-pink-400 transition-colors">Sales Pillars</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="max-w-6xl mx-auto px-6 pt-20 pb-12 text-center">
+        <h2 class="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight">Retail <span class="gradient-text">Sales Guide</span></h2>
+        <p class="text-xl md:text-2xl text-slate-400 max-w-3xl mx-auto leading-relaxed">
+            Equip your smoke shop staff with the facts, biological reasoning, and practical sales applications to successfully pitch microDOS(2) to your customers.
+        </p>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 space-y-24">
+
+        <section id="overview" class="scroll-mt-24">
+            <div class="mb-8">
+                <h3 class="text-3xl font-bold mb-4 border-l-4 border-blue-500 pl-4">Product Overview: The Facts</h3>
+                <p class="text-slate-300 text-lg leading-relaxed">
+                    microDOS(2) is a highly precise, synthetic psychedelic microdosing supplement designed for cognitive enhancement, focus, and mood elevation. It bypasses the inconsistency of organic matter.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="glass-card p-6 rounded-2xl shadow-xl flex flex-col items-center text-center transform transition duration-300 hover:scale-105 border-t-4 border-t-blue-500">
+                    <div class="text-4xl mb-3">🧪</div>
+                    <h4 class="text-slate-400 font-semibold mb-1 uppercase tracking-wider text-sm">Active Compound</h4>
+                    <p class="text-3xl font-black text-white">4-HO-MET</p>
+                    <p class="text-sm text-slate-400 mt-2">Synthetic analog to psilocin</p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl shadow-xl flex flex-col items-center text-center transform transition duration-300 hover:scale-105 border-t-4 border-t-pink-500">
+                    <div class="text-4xl mb-3">⚖️</div>
+                    <h4 class="text-slate-400 font-semibold mb-1 uppercase tracking-wider text-sm">Dosage</h4>
+                    <p class="text-3xl font-black text-white">2mg</p>
+                    <p class="text-sm text-slate-400 mt-2">Per scored, non-chewable pill</p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl shadow-xl flex flex-col items-center text-center transform transition duration-300 hover:scale-105 border-t-4 border-t-purple-500">
+                    <div class="text-4xl mb-3">⏱️</div>
+                    <h4 class="text-slate-400 font-semibold mb-1 uppercase tracking-wider text-sm">Onset Time</h4>
+                    <p class="text-3xl font-black text-white">~10 Mins</p>
+                    <p class="text-sm text-slate-400 mt-2">Rapid absorption</p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl shadow-xl flex flex-col items-center text-center transform transition duration-300 hover:scale-105 border-t-4 border-t-emerald-500">
+                    <div class="text-4xl mb-3">🏛️</div>
+                    <h4 class="text-slate-400 font-semibold mb-1 uppercase tracking-wider text-sm">Legal Status</h4>
+                    <p class="text-3xl font-black text-white">Unscheduled</p>
+                    <p class="text-sm text-slate-400 mt-2">Not federally scheduled in US</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="market" class="scroll-mt-24 glass-card p-8 rounded-3xl">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-3xl font-bold mb-4 border-l-4 border-pink-500 pl-4">The Target Customer</h3>
+                    <p class="text-slate-300 text-lg leading-relaxed mb-6">
+                        Listen for specific pain points. Your customers fall into four distinct profiles. Recognizing these profiles allows staff to tailor the pitch perfectly to the consumer's needs.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <span class="text-2xl mr-4">🎯</span>
+                            <div>
+                                <strong class="text-white text-lg">The Optimizer:</strong>
+                                <p class="text-slate-400 text-sm">Looking for focus, creativity, or a "flow state" for work, art, or coding.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-2xl mr-4">🤢</span>
+                            <div>
+                                <strong class="text-white text-lg">The Mushroom Intolerant:</strong>
+                                <p class="text-slate-400 text-sm">Wants benefits but complains of intense stomach cramps or nausea from chitin.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-2xl mr-4">😰</span>
+                            <div>
+                                <strong class="text-white text-lg">The Anxious Doser:</strong>
+                                <p class="text-slate-400 text-sm">Afraid of accidentally taking too much due to inconsistent organic potencies.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-2xl mr-4">⏳</span>
+                            <div>
+                                <strong class="text-white text-lg">The Time-Crunched:</strong>
+                                <p class="text-slate-400 text-sm">Doesn't want to wait 45-60 minutes to see if a product is actually working.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="w-full">
+                    <div class="chart-container">
+                        <canvas id="targetMarketChart"></canvas>
+                    </div>
+                    <p class="text-center text-sm text-slate-500 mt-4 italic">Equal opportunity market segments based on consumer pain points.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="advantages" class="scroll-mt-24">
+            <div class="mb-8 text-center max-w-3xl mx-auto">
+                <h3 class="text-3xl font-bold mb-4 border-b-4 border-purple-500 inline-block pb-2">The microDOS(2) Advantage</h3>
+                <p class="text-slate-300 text-lg leading-relaxed">
+                    When pitching, focus on the empirical differences between microDOS(2) and traditional organic mushrooms. These data points are your strongest closing tools.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="glass-card p-6 rounded-3xl">
+                    <h4 class="text-xl font-bold text-center mb-2 text-white">Rapid Onset Advantage</h4>
+                    <p class="text-sm text-center text-slate-400 mb-6">Bypassing gastric breakdown of plant matter drastically reduces wait time.</p>
+                    <div class="chart-container">
+                        <canvas id="onsetChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 rounded-3xl">
+                    <h4 class="text-xl font-bold text-center mb-2 text-white">Absolute Precision</h4>
+                    <p class="text-sm text-center text-slate-400 mb-6">Synthetic synthesis guarantees 2mg every time, eliminating flush variance.</p>
+                    <div class="chart-container">
+                        <canvas id="precisionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pillars" class="scroll-mt-24">
+            <div class="mb-12 text-center">
+                <h3 class="text-3xl font-bold mb-4 inline-block text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-blue-500">Top 5 Reasons to Try microDOS(2)</h3>
+                <p class="text-slate-300 text-lg leading-relaxed max-w-2xl mx-auto">
+                    Use these five pillars to explain the benefit and the mechanism (the "why") to your customers.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="glass-card p-8 rounded-2xl relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 w-2 h-full bg-emerald-500"></div>
+                    <div class="text-5xl mb-4 group-hover:scale-110 transition-transform">🌿</div>
+                    <h4 class="text-xl font-bold text-white mb-2">1. Zero Nausea</h4>
+                    <p class="text-emerald-400 text-sm font-semibold mb-3">The Biological Advantage</p>
+                    <p class="text-slate-300 text-sm leading-relaxed"><strong>Benefit:</strong> No stomach discomfort. <br><br><strong>Why:</strong> Raw mushrooms contain chitin, a fibrous substance the digestive tract struggles with. microDOS(2) is a pure synthesized compound, bypassing fungal digestion entirely.</p>
+                </div>
+
+                <div class="glass-card p-8 rounded-2xl relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 w-2 h-full bg-blue-500"></div>
+                    <div class="text-5xl mb-4 group-hover:scale-110 transition-transform">🎯</div>
+                    <h4 class="text-xl font-bold text-white mb-2">2. Absolute Precision</h4>
+                    <p class="text-blue-400 text-sm font-semibold mb-3">The Dosing Advantage</p>
+                    <p class="text-slate-300 text-sm leading-relaxed"><strong>Benefit:</strong> Predictable effects, zero anxiety. <br><br><strong>Why:</strong> Organic psilocybin fluctuates drastically by strain and flush. We manufacture exactly 2mg per scored pill for the exact same baseline experience every time.</p>
+                </div>
+
+                <div class="glass-card p-8 rounded-2xl relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 w-2 h-full bg-pink-500"></div>
+                    <div class="text-5xl mb-4 group-hover:scale-110 transition-transform">⚡</div>
+                    <h4 class="text-xl font-bold text-white mb-2">3. Rapid Onset</h4>
+                    <p class="text-pink-400 text-sm font-semibold mb-3">The Time Advantage</p>
+                    <p class="text-slate-300 text-sm leading-relaxed"><strong>Benefit:</strong> Effects in ~10 minutes. <br><br><strong>Why:</strong> The body doesn't break down plant matter; pure 4-HO-MET absorbs rapidly. This prevents the common mistake of "double-dosing" out of impatience.</p>
+                </div>
+
+                <div class="glass-card p-8 rounded-2xl relative overflow-hidden group md:col-span-2 lg:col-span-1">
+                    <div class="absolute top-0 left-0 w-2 h-full bg-purple-500"></div>
+                    <div class="text-5xl mb-4 group-hover:scale-110 transition-transform">🧠</div>
+                    <h4 class="text-xl font-bold text-white mb-2">4. Functional Clarity</h4>
+                    <p class="text-purple-400 text-sm font-semibold mb-3">The Cognitive Advantage</p>
+                    <p class="text-slate-300 text-sm leading-relaxed"><strong>Benefit:</strong> Productivity without intoxication. <br><br><strong>Why:</strong> At 2mg, it increases neuroplasticity and elevates mood while staying below the threshold for intense visual hallucinations. Built for flow, not trips.</p>
+                </div>
+
+                <div class="glass-card p-8 rounded-2xl relative overflow-hidden group md:col-span-2 lg:col-span-2">
+                    <div class="absolute top-0 left-0 w-2 h-full bg-slate-400"></div>
+                    <div class="text-5xl mb-4 group-hover:scale-110 transition-transform">🛡️</div>
+                    <h4 class="text-xl font-bold text-white mb-2">5. Legal Peace of Mind</h4>
+                    <p class="text-slate-300 text-sm font-semibold mb-3">The Practical Advantage</p>
+                    <p class="text-slate-300 text-sm leading-relaxed"><strong>Benefit:</strong> Purchase without severe legal risks. <br><br><strong>Why:</strong> 4-HO-MET is a research chemical currently entirely unscheduled federally in the U.S. It operates outside Schedule I restrictions, removing anxiety.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="scroll-mt-24 glass-card p-8 rounded-3xl border border-slate-700">
+            <h3 class="text-3xl font-bold mb-8 text-center">Handling Customer Objections</h3>
+            <div class="space-y-6 max-w-4xl mx-auto">
+                <div class="bg-slate-800 rounded-xl p-6 border border-slate-700">
+                    <p class="text-pink-400 font-bold mb-2">Customer: "Is this just synthetic chemical garbage?"</p>
+                    <p class="text-slate-300"><span class="text-emerald-400 font-bold mr-2">Your Response:</span> "It's a precision synthesis. Think of it like taking an Aspirin instead of chewing on willow bark. You get the exact molecule you need for the cognitive benefit, without the organic material that causes side effects."</p>
+                </div>
+                <div class="bg-slate-800 rounded-xl p-6 border border-slate-700">
+                    <p class="text-pink-400 font-bold mb-2">Customer: "Will I hallucinate at work?"</p>
+                    <p class="text-slate-300"><span class="text-emerald-400 font-bold mr-2">Your Response:</span> "No. One pill is 2mg, which is specifically calibrated for sub-perceptual effects. It is a cognitive and emotional lift. However, the pills are scored, so if you are highly sensitive, break it in half and start with 1mg." <em class="text-slate-500 text-sm block mt-2">(Note: Remind them that taking multiple pills will cause visual effects).</em></p>
+                </div>
+                <div class="bg-slate-800 rounded-xl p-6 border border-slate-700">
+                    <p class="text-pink-400 font-bold mb-2">Customer: "Can I chew it?"</p>
+                    <p class="text-slate-300"><span class="text-emerald-400 font-bold mr-2">Your Response:</span> "No, swallow it whole (or halved) with water. It is formulated for standard gastric absorption, not sublingual."</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        function wrapLabel(label) {
+            if (label.length <= 16) return label;
+            let words = label.split(' ');
+            let lines = [];
+            let currentLine = '';
+            for (let word of words) {
+                if ((currentLine + word).length > 16) {
+                    if (currentLine) lines.push(currentLine.trim());
+                    currentLine = word + ' ';
+                } else {
+                    currentLine += word + ' ';
+                }
+            }
+            if (currentLine) lines.push(currentLine.trim());
+            return lines;
+        }
+
+        const commonTooltipConfig = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        const donutLabels = ["The Optimizer", "The Mushroom Intolerant", "The Anxious Doser", "The Time-Crunched"].map(wrapLabel);
+        const ctxDonut = document.getElementById('targetMarketChart').getContext('2d');
+        new Chart(ctxDonut, {
+            type: 'doughnut',
+            data: {
+                labels: donutLabels,
+                datasets: [{
+                    data: [25, 25, 25, 25],
+                    backgroundColor: ['#3B82F6', '#EC4899', '#8B5CF6', '#10B981'],
+                    borderWidth: 0,
+                    hoverOffset: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                color: '#F8FAFC',
+                plugins: {
+                    legend: { position: 'right', labels: { color: '#F8FAFC', font: { family: 'Inter', size: 12 } } },
+                    tooltip: commonTooltipConfig
+                }
+            }
+        });
+
+        const onsetLabels = ["microDOS(2) (4-HO-MET)", "Traditional Organic Mushrooms"].map(wrapLabel);
+        const ctxBar = document.getElementById('onsetChart').getContext('2d');
+        new Chart(ctxBar, {
+            type: 'bar',
+            data: {
+                labels: onsetLabels,
+                datasets: [{
+                    label: 'Minutes until onset',
+                    data: [10, 50],
+                    backgroundColor: ['#EC4899', '#334155'],
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                color: '#F8FAFC',
+                scales: {
+                    y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.1)' }, ticks: { color: '#94A3B8' }, title: { display: true, text: 'Minutes', color: '#94A3B8' } },
+                    x: { grid: { display: false }, ticks: { color: '#94A3B8' } }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: commonTooltipConfig
+                }
+            }
+        });
+
+        const precisionLabels = ["Dose 1", "Dose 2", "Dose 3", "Dose 4", "Dose 5"].map(wrapLabel);
+        const ctxLine = document.getElementById('precisionChart').getContext('2d');
+        new Chart(ctxLine, {
+            type: 'line',
+            data: {
+                labels: precisionLabels,
+                datasets: [
+                    {
+                        label: 'microDOS(2) Dosage (mg)',
+                        data: [2, 2, 2, 2, 2],
+                        borderColor: '#3B82F6',
+                        backgroundColor: 'rgba(59, 130, 246, 0.2)',
+                        borderWidth: 4,
+                        tension: 0.1,
+                        fill: true
+                    },
+                    {
+                        label: 'Organic Mushroom Variance (Est. mg)',
+                        data: [1.2, 3.8, 0.9, 2.5, 4.1],
+                        borderColor: '#94A3B8',
+                        borderDash: [5, 5],
+                        borderWidth: 2,
+                        tension: 0.4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                color: '#F8FAFC',
+                scales: {
+                    y: { beginAtZero: true, max: 5, grid: { color: 'rgba(255,255,255,0.1)' }, ticks: { color: '#94A3B8' }, title: { display: true, text: 'Active Compound (mg)', color: '#94A3B8' } },
+                    x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#94A3B8' } }
+                },
+                plugins: {
+                    legend: { position: 'bottom', labels: { color: '#F8FAFC', usePointStyle: true } },
+                    tooltip: commonTooltipConfig
+                }
+            }
+        });
+    </script>
+</body>
+</html>
